@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIGHFALL — every tile has a height</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #141a22; color: #e8e2d4; font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; }
+  #app { max-width: 1280px; margin: 0 auto; padding: 10px 14px; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 34px; letter-spacing: 4px; color: #f0c75e; text-shadow: 0 2px 0 #6b4e12; }
+  .tag { font-style: italic; color: #b9c4ce; font-size: 15px; }
+  #layout { display: flex; gap: 12px; margin-top: 8px; align-items: flex-start; }
+  canvas { background: #1d2733; border: 3px solid #4a3b22; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #side { flex: 1; min-width: 280px; max-width: 360px; background: #1e2836; border: 2px solid #3c4a5c; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+  #side h2 { font-size: 19px; color: #f0c75e; margin-bottom: 4px; }
+  #side h3 { font-size: 15px; color: #9fd1ff; margin: 10px 0 3px; }
+  button { font-family: inherit; background: #31445e; color: #f2ead2; border: 1px solid #6b84a3; border-radius: 7px; padding: 6px 11px; margin: 3px 3px 3px 0; cursor: pointer; font-size: 14px; }
+  button:hover:not(:disabled) { background: #41597a; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.gold { background: #8a6414; border-color: #f0c75e; font-weight: bold; }
+  button.sel { background: #8a6414; border-color: #ffe08a; }
+  .tempo { height: 14px; background: #10161f; border: 1px solid #54677e; border-radius: 7px; overflow: hidden; margin: 2px 0 6px; position: relative; }
+  .tempo > div { height: 100%; transition: width .35s; }
+  .tempo span { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 14px; color: #fff; text-shadow: 0 1px 2px #000; }
+  #log { height: 150px; overflow-y: auto; background: #141c27; border: 1px solid #33445a; border-radius: 7px; padding: 6px 8px; font-size: 12.5px; color: #c9d4df; }
+  .forecast { background: #2a2113; border: 1px solid #a8842f; border-radius: 7px; padding: 7px 9px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+  .card { background: #1e2836; border: 1px solid #3c4a5c; border-radius: 9px; padding: 9px 11px; font-size: 13px; line-height: 1.4; }
+  .card b { color: #f0c75e; }
+  .small { font-size: 12.5px; color: #a9b7c4; }
+  kbd { background: #0f151e; border: 1px solid #54677e; border-radius: 4px; padding: 0 5px; font-family: inherit; }
+  select { font-family: inherit; background: #31445e; color: #f2ead2; border-radius: 6px; padding: 4px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>HIGHFALL</h1>
+    <div class="tag">Every tile has a height. Strike downhill to earn <b>tempo</b> — spend it on extra actions, or bank 100 and win.</div>
+  </header>
+  <div id="layout">
+    <canvas id="cv" width="860" height="640"></canvas>
+    <div id="side"></div>
+  </div>
+  <div id="below"></div>
+</div>
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>

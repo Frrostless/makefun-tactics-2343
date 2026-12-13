@@ -1,0 +1,1 @@
+{"name":"makefun-tactics-2343","private":true,"scripts":{"serve":"node serve.ts","test":"node test/engine.test.mjs"},"type":"module"}
